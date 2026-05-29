@@ -1,4 +1,9 @@
-function enviarDadosParaOBackend() {
+
+console.log("Arquivo empresaCadastro.js carregado!");
+
+function enviarDadosParaOBackend(event) {
+
+    event.preventDefault();
     // 1. Pega os valores que foram digitados na tela do HTML
     const dadosFormulario = {
         username: document.getElementById('username').value,
@@ -31,4 +36,8 @@ function enviarDadosParaOBackend() {
         console.error('Erro de conexão:', erro);
         alert('Não foi possível conectar ao Spring Boot. O IntelliJ está rodando?');
     });
+
+    console.log("Função enviarDadosParaOBackend() finalizada.")
 }
+
+document.getElementById("btnCadastrar").addEventListener("click", enviarDadosParaOBackend);

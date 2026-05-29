@@ -12,14 +12,13 @@ public class UserService {
     private UserRepository userRepository;
 
     @Transactional
-    public User registerUser(String username, String password, String email, String document, char type){
+    public User registerUser(String username, String password, String email, String document){
 
         User user = new User();
         user.setUsername(username);
         user.setPassword(password);
         user.setEmail(email);
         user.setDocument(document);
-        user.setType(type);
 
         return userRepository.save(user);
     }

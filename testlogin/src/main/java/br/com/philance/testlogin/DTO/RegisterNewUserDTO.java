@@ -4,7 +4,6 @@ public record RegisterNewUserDTO(
         String username,
         String password,
         String email,
-        String document,
-        char type
+        String document
 ) {
 }

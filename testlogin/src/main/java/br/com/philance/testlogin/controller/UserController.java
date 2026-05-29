@@ -16,6 +16,6 @@ public class UserController {
 
     @PostMapping("/register-user")
     public User registerUser(@RequestBody RegisterNewUserDTO dto){
-        return userService.registerUser(dto.username(),dto.password(),dto.email(),dto.document(), dto.type());
+        return userService.registerUser(dto.username(),dto.password(),dto.email(),dto.document());
     }
 }
