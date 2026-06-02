@@ -6,6 +6,9 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+import java.util.Optional;
+
 @Service
 public class UserService {
     @Autowired
@@ -21,5 +24,15 @@ public class UserService {
         user.setDocument(document);
 
         return userRepository.save(user);
+    }
+
+    @Transactional
+    public User showProfile(String email, String password){
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(()-> new RuntimeException("User not found"));
+        String userPassword = user.getPassword();
+        if(Objects.equals(userPassword, password)){
+            return user;
+        }else{return null;}
     }
 }
